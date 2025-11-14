@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Princesa Disney Gemma Gayosso Barranza 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8, #e6f2ff, #f8e6ff, #fff8e1);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Parisienne', cursive;
+            position: relative;
+            padding: 10px;
+            overflow-y: auto; /* ← AÑADIDO: Permite scroll vertical */
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* PARTÍCULAS MÁGICAS */
+        .particles {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px; height: 5px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ff69b4;
+            animation: floatParticle 10s infinite linear;
+            opacity: 0.8;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-30px) scale(1); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.5);
+            max-width: 95%;
+            width: 100%;
+            animation: fadeInUp 2s ease-out;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .crown {
+            font-size: 3.5rem;
+            color: #ffd700;
+            text-shadow: 0 0 15px #ffcc00;
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 12px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 15px #ffcc00; }
+            to { text-shadow: 0 0 25px #ffcc00, 0 0 35px #ff9900; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff1493;
+            margin: 18px 0;
+            text-shadow: 2px 2px 6px rgba(255, 20, 93, 0.4);
+            line-height: 1.2;
+        }
+
+        .princess-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.4rem;
+            color: #ff1493;
+            margin: 22px 0;
+            opacity: 0;
+            animation: floatPrincess 4s ease-in-out infinite forwards;
+            animation-delay: 1.2s;
+            text-shadow: 1px 1px 5px rgba(255, 20, 93, 0.6);
+        }
+
+        @keyframes floatPrincess {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        .castle {
+            font-size: 4.5rem;
+            margin: 22px 0;
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        p {
+            font-size: 1.15rem;
+            color: #d81b60;
+            margin: 20px 0;
+            line-height: 1.7;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .heart {
+            color: #ff1493;
+            font-size: 2.2rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        .song-section {
+            background: linear-gradient(135deg, #fff8e1, #fdf5e6);
+            border-left: 5px solid #ff69b4;
+            padding: 20px;
+            margin: 28px 0;
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.2);
+        }
+
+        .song-title {
+            font-size: 1.5rem;
+            color: #ff1493;
+            margin-bottom: 14px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .play-song {
+            cursor: pointer;
+            color: #ff1493;
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 14px;
+        }
+
+        button {
+            margin: 15px 8px;
+            padding: 16px 34px;
+            font-family: 'Parisienne', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ffd700);
+            background-size: 300% 300%;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+            transition: all 0.4s ease;
+            min-width: 220px;
+            animation: buttonPulse 2.5s infinite;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 105, 180, 0.7);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .galaxy-btn {
+            background: linear-gradient(45deg, #4a148c, #7b1fa2, #ab47bc);
+        }
+
+        .galaxy-btn:hover {
+            background: linear-gradient(45deg, #6a1b9a, #8e24aa, #ba68c8);
+        }
+
+        /* CARTA */
+        .letter-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .letter-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter {
+            background: #fff8e1;
+            padding: 35px 30px;
+            border-radius: 25px;
+            max-width: 90%;
+            width: 400px;
+            box-shadow: 0 25px 50px rgba(255, 182, 193, 0.7);
+            transform: translateY(100px);
+            animation: slideUp 0.9s ease-out forwards;
+            border: 3px solid #ff1493;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .letter::before {
+            content: '💌';
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.8rem;
+            background: #fff;
+            padding: 0 18px;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .princess-name { font-size: 2rem; }
+            button { font-size: 1.3rem; padding: 12px 24px; }
+            .galaxy-btn { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTÍCULAS -->
+    <div class="particles" id="particles"></div>
+
+    <div class="银河 container">
+        <div class="crown">👑</div>
+        <h1>Mi Princesa De Disney</h1>
+        
+        <div class="princess-name">Gemma Gayosso Barranza</div>
+        
+        <div class="castle">🏰</div>
+        
+        <p>Eres mi princesa favorita de todos los cuentos Disney, <br>
+           la que ilumina mi mundo como ninguna otra. <span class="heart">💖</span></p>
+        
+        <p>Con tu sonrisa, cada día es una aventura mágica, <br>
+           llena de amor, sueños y finales felices eternos.</p>
+        
+        <div class="song-section">
+            <div class="song-title">🎵 Sueño Es un Deseo del Corazón 🎵</div>
+            <p>Soñar es desear la dicha en el porvenir...<br>
+            <span class="play-song" onclick="playSong()">▶️ Reproducir Canción</span></p>
+        </div>
+        
+        <p class="heart">❤️</p>
+        
+        <p>Te amo más que todas las estrellas en el cielo de Agrabah <br>
+           y todos los castillos encantados del reino. 🏰✨</p>
+        
+        <button onclick="showLetter()">¡Eres mi Final Feliz! 💕</button>
+        <button class="galaxy-btn" onclick="openGalaxy()">🌌 Entrar a Nuestro Universo</button>
+    </div>
+
+    <!-- CARTA -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter">
+            <div class="letter-date" id="currentDate"></div>
+            <div class="letter-saludo">Para mi princesa Gemma 💖</div>
+            
+            <div class="letter-poema">
+                En tus ojos vive un cielo de abril,<br>
+                donde las estrellas se ríen al brillar.<br>
+                Tu voz es la brisa que calma mi mar,<br>
+                y tu risa, la magia que no deja de existir.<br><br>
+
+                Eres mi cuento que nunca termina,<br>
+                mi Cenicienta, mi luz, mi razón.<br>
+                Cada latido lleva tu nombre en canción,<br>
+                y en mi alma, tu amor siempre ilumina.<br><br>
+
+                Gracias por ser mi princesa real,<br>
+                por hacer de lo simple algo eternal.<br>
+                Contigo, cada mes es un sueño ideal,<br>
+                y nuestro amor, un cuento sin final.
+            </div>
+
+            <div class="letter-despedida">
+                Con todo mi corazón,<br>
+                Tu novio que te ama por siempre 👑
+            </div>
+
+            <div class="letter-final">
+                ¡Espero que te guste mi amor! 💐✨
+            </div>
+
+            <button class="close-letter" onclick="closeLetter()">Cerrar carta 💌</button>
+        </div>
+    </div>
+
+    <script>
+        // Partículas
+        const particles = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            particles.appendChild(p);
+        }
+
+        // Mostrar nombre
+        setTimeout(() => {
+            document.querySelector('.princess-name').style.opacity = '1';
+        }, 1200);
+
+        // Fecha
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('es-MX', {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        // Funciones
+        function showLetter() {
+            document.getElementById('letterOverlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterOverlay').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function playSong() {
+            window.open('https://youtu.be/llGkseMZAps', '_blank');
+        }
+
+        function openGalaxy() {
+            window.open('galaxy.html', '_blank');
+        }
+
+        document.getElementById('letterOverlay').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeLetter();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Galaxia de Amor 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #000; }
+        canvas { display: block; }
+        
+        .love-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            pointer-events: none;
+            z-index: 10;
+            text-shadow: 0 0 30px #ff1493, 0 0 50px #ff69b4;
+        }
+        .love-text h1 {
+            font-size: 3.2rem;
+            animation: pulseGlow 3s infinite;
+            margin-bottom: 10px;
+        }
+        .love-text p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4; }
+            50% { text-shadow: 0 0 40px #ff1493, 0 0 70px #ff69b4, 0 0 90px #ff1493; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 0.9; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .love-text h1 { font-size: 2.2rem; }
+            .love-text p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="love-text">
+        <h1>Nuestra Galaxia de Amor</h1>
+        <p>Un corazón de estrellas solo para ti, Gemma</p>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // Escena
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // === ESTRELLAS DE FONDO ===
+        const starGeometry = new THREE.BufferGeometry();
+        const starMaterial = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.7,
+            transparent: true,
+            opacity: 0.8,
+            sizeAttenuation: true
+        });
+
+        const starVertices = [];
+        for (let i = 0; i < 15000; i++) {
+            const x = (Math.random() - 0.5) * 3000;
+            const y = (Math.random() - 0.5) * 3000;
+            const z = (Math.random() - 0.5) * 3000;
+            starVertices.push(x, y, z);
+        }
+        starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // === CORAZÓN DE NEBULOSA (Puntos rosas) ===
+        function createHeartShape(scale = 1, points = 3000) {
+            const heartVertices = [];
+            for (let i = 0; i < points; i++) {
+                const t = i / points * Math.PI * 2;
+                // Ecuación paramétrica del corazón
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+                const z = (Math.random() - 0.5) * 30;
+
+                heartVertices.push(
+                    x * scale + (Math.random() - 0.5) * 20,
+                    y * scale + (Math.random() - 0.5) * 20,
+                    z
+                );
+            }
+            return heartVertices;
+        }
+
+        const heartGeometry = new THREE.BufferGeometry();
+        const heartVertices = createHeartShape(8, 4000);
+        heartGeometry.setAttribute('position', new THREE.Float32BufferAttribute(heartVertices, 3));
+
+        const heartMaterial = new THREE.PointsMaterial({
+            color: 0xff69b4,
+            size: 3.5,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+
+        const heart = new THREE.Points(heartGeometry, heartMaterial);
+        scene.add(heart);
+
+        // === NEBULOSA SUAVE ALREDEDOR DEL CORAZÓN ===
+        const nebulaGeometry = new THREE.BufferGeometry();
+        const nebulaVertices = [];
+        for (let i = 0; i < 2500; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = Math.random() * 220 + 180;
+            const height = (Math.random() - 0.5) * 80;
+            nebulaVertices.push(
+                Math.cos(angle) * radius + (Math.random() - 0.5) * 60,
+                height,
+                Math.sin(angle) * radius + (Math.random() - 0.5) * 60
+            );
+        }
+        nebulaGeometry.setAttribute('position', new THREE.Float32BufferAttribute(nebulaVertices, 3));
+
+        const nebulaMaterial = new THREE.PointsMaterial({
+            color: 0xffb6c1,
+            size: 6,
+            transparent: true,
+            opacity: 0.3,
+            blending: THREE.AdditiveBlending
+        });
+        const nebula = new THREE.Points(nebulaGeometry, nebulaMaterial);
+        scene.add(nebula);
+
+        // Cámara
+        camera.position.z = 380;
+
+        // Controles
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.3;
+
+        // Animación del corazón (latido)
+        let heartScale = 1;
+        let growing = true;
+        function animateHeart() {
+            if (growing) {
+                heartScale += 0.001;
+                if (heartScale > 1.05) growing = false;
+            } else {
+                heartScale -= 0.001;
+                if (heartScale < 0.95) growing = true;
+            }
+            heart.scale.set(heartScale, heartScale, heartScale);
+        }
+
+        // Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animación principal
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+
+            // Rotación suave
+            stars.rotation.y += 0.00008;
+            heart.rotation.y += 0.0003;
+            nebula.rotation.y += 0.00015;
+
+            animateHeart();
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
